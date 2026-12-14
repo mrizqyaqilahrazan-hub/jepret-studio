@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Jepret Studio – Peralatan Fotografi</title>
+<meta name="description" content="Peralatan Fotografi – Jepret Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">Jepret Studio</a>
+  <nav>
+    <a href="#produk">Produk</a>
+    <a href="#cara-pesan">Cara pesan</a>
+  </nav>
+  <button class="cart-btn" id="openCart" aria-label="Buka keranjang">
+    Keranjang <span id="cartCount">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Tangkap momen<br>dengan alat yang siap.</h1>
+    <p>Peralatan Fotografi pilihan Jepret Studio. Pesan sekarang, kami kemas di hari yang sama.</p>
+    <a class="btn" href="#produk">Lihat produk</a>
+  </section>
+
+  <section id="produk" class="shop">
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+      <input type="search" id="search" placeholder="Cari produk" aria-label="Cari produk">
+      <select id="sort" aria-label="Urutkan">
+        <option value="default">Urutkan</option>
+        <option value="low">Harga terendah</option>
+        <option value="high">Harga tertinggi</option>
+        <option value="name">Nama A–Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Produk tidak ditemukan. Coba kata kunci lain atau pilih kategori Semua.</p>
+  </section>
+
+  <section id="cara-pesan" class="steps">
+    <h2>Cara pesan</h2>
+    <ol>
+      <li>Masukkan produk ke keranjang.</li>
+      <li>Isi nama dan alamat pengiriman.</li>
+      <li>Klik “Pesan via WhatsApp”, lalu kami kirim total dan nomor rekening.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Jepret Studio · Surabaya</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Keranjang belanja">
+  <div class="drawer-head">
+    <h2>Keranjang</h2>
+    <button id="closeCart" aria-label="Tutup keranjang">Tutup</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><strong id="cartTotal">Rp0</strong></div>
+    <input id="custName" placeholder="Nama penerima" autocomplete="name">
+    <textarea id="custAddr" rows="2" placeholder="Alamat lengkap" autocomplete="street-address"></textarea>
+    <button class="btn full" id="checkout">Pesan via WhatsApp</button>
+    <button class="link" id="clearCart">Kosongkan keranjang</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="cordova.js"></script>
+<script src="script.js"></script>
+<script>document.addEventListener("deviceready",function(){var o=window.open;window.open=function(u){if(window.cordova&&cordova.InAppBrowser)return cordova.InAppBrowser.open(u,"_system");return o.apply(window,arguments)}});</script>
+</body>
+</html>
